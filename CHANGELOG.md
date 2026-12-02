@@ -47,7 +47,7 @@ Tài liệu này là **Single Source of Truth (Nguồn chân lý duy nhất)** g
 ---
 
 ## [Build 30 (v1.5 / UI v5.7)] - 2026-12-03
-- **Commit SHA**: `(pending)`
+- **Commit SHA**: `6c1d736`
 - **Git Tag**: `v5.7`
 - **Mục tiêu**:
   1. Bổ sung cơ chế tự động xây dựng và lưu trữ GitHub Release cố định theo Git Tag (`v*`) trong `.github/workflows/build-ipa.yml`, giúp lưu giữ vĩnh viễn bản ổn định `v5.7` để tải lại khi cần mà không bị các bản build `latest` sau này ghi đè.
@@ -61,7 +61,7 @@ Tài liệu này là **Single Source of Truth (Nguồn chân lý duy nhất)** g
   - **Mã nguồn Web & iOS App**: Giữ nguyên 100% (phiên bản giao diện `v5.7`, cấu hình `-configuration Debug`).
 - **Lệnh khôi phục (Revert)**:
   ```bash
-  git revert <commit-sha>
+  git revert 6c1d736
   ```
 
 ---
