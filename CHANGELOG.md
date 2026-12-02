@@ -15,6 +15,7 @@ Tài liệu này là **Single Source of Truth (Nguồn chân lý duy nhất)** g
 
 ## 📑 Danh mục phiên bản
 
+- [Build 30 (v1.5 / UI v5.7) - Hỗ trợ phát hành GitHub Release cố định theo tag phiên bản (v5.7)](#build-30-v15--ui-v57---2026-12-03)
 - [Build 29 (v1.5 / UI v5.7) - Fix URL Scheme gasmanager:// bằng cách bỏ vtool patch khỏi CI/CD](#build-29-v15--ui-v57---2026-11-25)
 - [Build 28 (v1.5 / UI v5.7) - Hợp nhất Tạo Báo Cáo + Xuất Data + Tự Động Nối & Sao Chép Clipboard](#build-28-v15--ui-v57---2026-11-25)
 - [Build 27 (v1.5 / UI v5.6) - Tự động kích hoạt Liquid Glass & Ghép thông minh Clipboard Build 27](#build-27-v15--ui-v56---2026-11-23)
@@ -42,6 +43,26 @@ Tài liệu này là **Single Source of Truth (Nguồn chân lý duy nhất)** g
 - [Build 5 (v1.4) - Phóng to Doanh thu Widget 2x2 & Ẩn số giao dịch](#build-5-v14---2026-11-06)
 - [Build 4 (v1.3) - Tối ưu bố cục chống tràn chữ Widget 2x2 & 4x2](#build-4-v13---2026-11-06)
 - [Build 3 (v1.2) - Thiết kế lại Widget doanh thu vòng tròn tiến độ](#build-3-v12---2026-11-06)
+
+---
+
+## [Build 30 (v1.5 / UI v5.7)] - 2026-12-03
+- **Commit SHA**: `(pending)`
+- **Git Tag**: `v5.7`
+- **Mục tiêu**:
+  1. Bổ sung cơ chế tự động xây dựng và lưu trữ GitHub Release cố định theo Git Tag (`v*`) trong `.github/workflows/build-ipa.yml`, giúp lưu giữ vĩnh viễn bản ổn định `v5.7` để tải lại khi cần mà không bị các bản build `latest` sau này ghi đè.
+  2. Đặt tên file đóng gói riêng cho bản Release theo tag: `Gas-Manager-<tag>.ipa` (cụ thể `Gas-Manager-v5.7.ipa`), đồng thời giữ nguyên 100% luồng cập nhật `latest/Gas-Manager.ipa` và cấu hình build ổn định hiện có.
+- **Chi tiết kỹ thuật**:
+  - **`.github/workflows/build-ipa.yml`**:
+    - Thêm `tags: ['v*']` vào trigger `on.push`.
+    - Khi kích hoạt từ tag `v*`, nhân bản file đã đóng gói sang `Gas-Manager-${{ github.ref_name }}.ipa` và xuất bản vào GitHub Release mang đúng `tag_name: ${{ github.ref_name }}` với `make_latest: "false"`.
+    - Khi kích hoạt từ nhánh `main`/`master`, vẫn cập nhật Release `latest` với `Gas-Manager.ipa` như trước.
+  - **`resources/ios/project.pbxproj`** & **`ios/App/App.xcodeproj/project.pbxproj`**: Nâng `CURRENT_PROJECT_VERSION` từ `29` lên `30`.
+  - **Mã nguồn Web & iOS App**: Giữ nguyên 100% (phiên bản giao diện `v5.7`, cấu hình `-configuration Debug`).
+- **Lệnh khôi phục (Revert)**:
+  ```bash
+  git revert <commit-sha>
+  ```
 
 ---
 

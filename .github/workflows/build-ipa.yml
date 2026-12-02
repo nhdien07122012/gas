@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [ master, main ]
+    tags:
+      - 'v*'
 
 jobs:
   build-ios:
@@ -113,6 +115,10 @@ jobs:
           echo "=== Content of Payload/App.app/PlugIns ==="
           ls -la Payload/App.app/PlugIns
           zip -qr Gas-Manager.ipa Payload
+          if [[ "${GITHUB_REF:-}" == refs/tags/v* ]]; then
+            cp Gas-Manager.ipa "Gas-Manager-${GITHUB_REF_NAME}.ipa"
+            ls -lh "Gas-Manager-${GITHUB_REF_NAME}.ipa"
+          fi
 
       - name: Upload IPA Artifact
         uses: actions/upload-artifact@v4
@@ -131,5 +137,20 @@ jobs:
             🚀 **Bản dựng Gas Manager IPA mới nhất tự động từ CI/CD**
             - Tải trực tiếp file `.ipa` bên dưới để cài đặt qua TrollStore / Sideloadly / AltStore / Scarlet.
           files: ios/App/build/Build/Products/Debug-iphoneos/Gas-Manager.ipa
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Publish Versioned IPA Release (Permanent Archive)
+        uses: softprops/action-gh-release@v2
+        if: startsWith(github.ref, 'refs/tags/v')
+        with:
+          tag_name: ${{ github.ref_name }}
+          name: "Gas Manager ${{ github.ref_name }} (Stable Release)"
+          make_latest: "false"
+          body: |
+            📦 **Bản phát hành cố định Gas Manager ${{ github.ref_name }}**
+            - Bản lưu trữ ổn định được build tự động từ tag `${{ github.ref_name }}` (không bị ghi đè bởi các bản `latest` về sau).
+            - Tải trực tiếp file `.ipa` bên dưới để cài đặt qua ESign / Feather / TrollStore / Sideloadly / AltStore / Scarlet.
+          files: ios/App/build/Build/Products/Debug-iphoneos/Gas-Manager-${{ github.ref_name }}.ipa
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
